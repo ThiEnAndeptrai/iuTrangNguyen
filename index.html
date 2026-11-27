@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mật khẩu bí mật ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body class="login-page">
+
+    <!-- MÀN HÌNH 1: ĐĂNG NHẬP -->
+    <div class="login-card" id="loginCard">
+        <div class="login-heart">💗</div>
+        <h1>Một chút bí mật</h1>
+
+        <form id="passwordForm">
+            <input
+                type="password"
+                id="secretPassword"
+                placeholder="Nhập mật khẩu..."
+                required
+            >
+
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: #888; margin: -5px 0 15px; cursor: pointer;">
+                <input type="checkbox" id="showPassword" style="width: auto; margin: 0;">
+                Hiện mật khẩu
+            </label>
+
+            <button type="submit">Mở món quà ❤️</button>
+            <p id="loginMessage"></p>
+        </form>
+
+        <div class="login-hint">
+            Chỉ có một mật khẩu bí mật thôi đó 🌷
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 2: TỎ TÌNH (tự hiện sau khi đăng nhập đúng) -->
+    <div class="box" id="loveBox" style="display: none;">
+        <h1>Em có iu anh hong ? ❤️</h1>
+        <p>Chọn thật lòng nha 🥺💕</p>
+
+        <div style="margin-top: 25px; display: flex; justify-content: center; gap: 15px;">
+            <button type="button" class="yes">Iuuuu 💖</button>
+            <button type="button" class="no">Hong Iuuuuu 😝</button>
+        </div>
+    </div>
+
+    <script>
+        const passwordForm = document.getElementById("passwordForm");
+        const secretPassword = document.getElementById("secretPassword");
+        const showPassword = document.getElementById("showPassword");
+        const loginMessage = document.getElementById("loginMessage");
+        const loginCard = document.getElementById("loginCard");
+        const loveBox = document.getElementById("loveBox");
+
+        // Đổi mật khẩu của bạn tại đây
+        const CORRECT_PASSWORD = "0410";
+
+        // Bật/tắt hiện mật khẩu để dễ kiểm tra
+        showPassword.addEventListener("change", function () {
+            secretPassword.type = this.checked ? "text" : "password";
+        });
+
+        passwordForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const enteredPassword = secretPassword.value.trim().toLowerCase();
+
+            if (enteredPassword === CORRECT_PASSWORD.toLowerCase()) {
+                loginMessage.style.color = "#28a745";
+                loginMessage.textContent = "Đúng mật khẩu rồi! Đang mở quà 💖";
+
+                setTimeout(function () {
+                    loginCard.style.display = "none";
+                    loveBox.style.display = "block";
+                }, 400);
+            } else {
+                loginMessage.style.color = "red";
+                loginMessage.textContent = "Sai mật khẩu rùi mật khẩu là ngày anh xin phép là một nữa của em🥺";
+                secretPassword.focus();
+            }
+        });
+    </script>
+
+</body>
+</html>
